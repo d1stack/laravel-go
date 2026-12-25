@@ -27,7 +27,7 @@ Start with `<docs>/documentation.md` for the full table of contents, or open the
 | Queues, events, mail, notifications, scheduling, workflows | `queues.md`, `events.md`, `mail.md`, `notifications.md`, `scheduling.md`, `workflows.md` |
 | AI agents, tools, streaming, media, embeddings, classification | `ai.md` |
 | Cache, session, storage, HTTP client, rate limiting | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md` |
-| Inertia, views, head metadata, Vite | `inertia.md`, `views.md`, `head.md`, `vite.md` |
+| Views, templates, head metadata | `views.md`, `templates.md`, `head.md` |
 | Localization: translations, plurals, request and recipient languages | `localization.md` |
 | Time, strings, console commands | `time.md`, `strings.md`, `console.md` |
 | Testing | `testing.md` |
@@ -100,7 +100,7 @@ A handler should read like a short summary of the HTTP exchange:
 1. Read the body with `r.Validate[NewPost]()` or `r.Bind[NewPost]()`, query parameters with `r.Query[PostFilters]()` or `r.QueryInto(&filters)`, route models with `model.FromRoute`, and the signed-in user with `models.CurrentUser(r)`.
 2. Authorize via policies (`auth.Authorize(r, ...)`).
 3. Perform the action—a model operation, a focused domain function/service via `services.From(r)`, or dispatching a job/event/mail.
-4. Return the response—`inertia.Render(...)`, `web.Redirect(...)`, or `web.JSON(...)`, using `web.Fail(err)` or `web.Abort(status)` on failure.
+4. Return the response—`web.View(...)`, `web.Redirect(...)`, or `web.JSON(...)`, using `web.Fail(err)` or `web.Abort(status)` on failure.
 
 `model.FromRoute[models.Post](r)` binds `{post}`. Pass a name only for a different column or parameter. For a named route with one parameter, pass the model directly. Consult the documentation for more information on what is available to you.
 
@@ -108,7 +108,6 @@ A handler should read like a short summary of the HTTP exchange:
 package posts
 
 import (
-	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
@@ -116,6 +115,10 @@ import (
 
 	"app/models"
 )
+
+type IndexPage struct {
+	Posts []models.Post
+}
 
 type NewPost struct {
 	Title string `json:"title"`
@@ -135,7 +138,7 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return inertia.Render("Posts/Index", inertia.Props{"posts": posts})
+	return web.View("posts.index", IndexPage{Posts: posts})
 }
 
 func Show(r *web.Request) *web.Response {
@@ -144,7 +147,7 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return inertia.Render("Posts/Show", inertia.Props{"post": post})
+	return web.View("posts.show", post)
 }
 ```
 

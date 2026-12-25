@@ -13,7 +13,7 @@ Laravel for Go is a full-stack web framework built for ambitious applications. W
 - [Concurrent task management](https://laravel.com/go/docs/tasks).
 - [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
 - [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+- Server-rendered [views](https://laravel.com/go/docs/views) with no JavaScript build step.
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 

@@ -85,10 +85,10 @@ func TestUsersCanCreateAPost(t *testing.T) {
 
 ### Request Helpers
 
-- Web / Inertia forms: `client.Post("/posts", url.Values{...})` (validation failures redirect back with session errors).
+- Web forms: `client.Post("/posts", url.Values{...})` (validation failures redirect back with session errors).
 - JSON APIs: `client.GetJSON`, `client.PostJSON`, `client.PutJSON`, `client.PatchJSON`, `client.DeleteJSON`.
 - Auth: `client.ActingAs(&user)` for session auth; `.WithToken("...")` for bearer tokens.
-- For Inertia use `.AssertInertia("Posts/Index").AssertProp("posts", ...)`.
+- For views use `.AssertViewIs("posts.index").AssertViewHas("Posts.0.Title", ...)`, and `.AssertSee("...")` for rendered HTML.
 - You may use `client.GetRoute("posts.show", &post)` and similar methods for testing named routes, `client.Find[models.Post](id)` for a known key, and `client.Refresh(&post)` to reload an existing model in place.
 - Database assertions: `client.AssertDatabaseHas`, `AssertDatabaseMissing`, `AssertDatabaseCount`, `AssertModelExists`, `AssertModelMissing`, or query the model with `client.Context()`.
 

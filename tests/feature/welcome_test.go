@@ -11,5 +11,15 @@ import (
 func TestTheWelcomePageRenders(t *testing.T) {
 	client := tests.New(t)
 
-	client.Get("/").AssertOK().AssertInertia("Welcome").AssertProp("laravelVersion", laravel.Version)
+	client.Get("/").
+		AssertOK().
+		AssertViewIs("welcome").
+		AssertViewHas("LaravelVersion", laravel.Version).
+		AssertSee("Laravel Go v" + laravel.Version)
+}
+
+func TestMissingPagesRenderTheErrorView(t *testing.T) {
+	client := tests.New(t)
+
+	client.Get("/missing").AssertNotFound().AssertViewIs("errors.4xx").AssertSee("Not Found")
 }

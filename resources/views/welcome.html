@@ -1,0 +1,207 @@
+{{template "layout" .}}
+
+{{define "styles"}}
+<style>
+    .page { display: flex; min-height: 100vh; flex-direction: column; align-items: center; padding: 1.5rem; }
+    .stage { display: flex; width: 100%; align-items: center; justify-content: center; }
+    .card {
+        display: flex;
+        width: 100%;
+        max-width: 335px;
+        flex-direction: column-reverse;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.1);
+        animation: fade-in 750ms ease-out;
+    }
+    .intro {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        border-radius: 0 0 0.5rem 0.5rem;
+        background: #fff;
+        padding: 1.5rem;
+        font-size: 13px;
+        line-height: 20px;
+        box-shadow: inset 0 0 0 1px rgba(26, 26, 0, 0.16);
+    }
+    .wordmark { margin-bottom: 1.5rem; height: 18px; width: auto; color: #18181b; }
+    .intro h1 { margin-bottom: 0.25rem; font-size: inherit; font-weight: 500; }
+    .muted { color: #706f6c; }
+    .lead { margin-bottom: 0.5rem; }
+    .steps { display: flex; flex-direction: column; margin-bottom: 1rem; }
+    .steps li { position: relative; display: flex; align-items: center; gap: 1rem; padding-block: 0.5rem; }
+    .steps li::before { content: ''; position: absolute; left: 0.4rem; border-left: 1px solid #e3e3e0; }
+    .steps li:first-child::before { top: 50%; bottom: 0; }
+    .steps li:last-child::before { top: 0; bottom: 50%; }
+    .dot { position: relative; background: #fff; padding-block: 0.25rem; }
+    .dot > span {
+        display: flex;
+        height: 0.875rem;
+        width: 0.875rem;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e3e3e0;
+        border-radius: 9999px;
+        background: #fdfdfc;
+        box-shadow: 0 0 1px 0 rgba(0, 0, 0, 0.03), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+    .dot > span > span { height: 0.375rem; width: 0.375rem; border-radius: 9999px; background: #dbdbd7; }
+    .link {
+        margin-left: 0.25rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-weight: 500;
+        color: #18181b;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .link:hover { color: #000; }
+    .link svg { height: 0.625rem; width: 0.625rem; }
+    .button {
+        display: inline-block;
+        border: 1px solid #000;
+        border-radius: 0.25rem;
+        background: #1b1b18;
+        padding: 0.375rem 1.25rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: #fff;
+        text-decoration: none;
+    }
+    .button:hover { background: #000; }
+    .version { margin-top: 1.5rem; }
+
+    .artwork {
+        position: relative;
+        margin-bottom: -1px;
+        aspect-ratio: 335 / 364;
+        width: 100%;
+        flex-shrink: 0;
+        overflow: hidden;
+        border-radius: 0.5rem 0.5rem 0 0;
+        background: radial-gradient(ellipse at 52% 46%, rgba(255, 255, 245, 0.09) 0%, rgba(36, 40, 18, 0.22) 100%), #80874f;
+    }
+    .artwork-noise { position: absolute; inset: 0; z-index: 10; width: 100%; height: 100%; opacity: 0.75; mix-blend-mode: overlay; pointer-events: none; }
+    .artwork-trace {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        height: 100%;
+        aspect-ratio: 400 / 330;
+        transform: translateX(-50%);
+        overflow: visible;
+    }
+    .artwork-strip { animation: scroll 9s linear infinite paused; }
+    .card:hover .artwork-strip { animation-play-state: running; }
+    .artwork-fade {
+        position: absolute;
+        inset: auto 0 0 0;
+        z-index: 20;
+        height: 3.5rem;
+        background: linear-gradient(to top, rgba(42, 46, 22, 0.35), rgba(42, 46, 22, 0.1), transparent);
+        pointer-events: none;
+    }
+    .artwork-edge {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(26, 26, 0, 0.16), inset 0 0 28px rgba(32, 36, 16, 0.22);
+        pointer-events: none;
+    }
+
+    @keyframes fade-in { from { opacity: 0; } }
+    @keyframes scroll { to { transform: translateX(-400px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+        .card, .artwork-strip { animation: none; }
+    }
+
+    @media (min-width: 64rem) {
+        .page { justify-content: center; padding: 2rem; }
+        .stage { flex-grow: 1; }
+        .card { max-width: 56rem; flex-direction: row; }
+        .intro { border-radius: 0.5rem 0 0 0.5rem; padding: 3.5rem 5rem 2.5rem; }
+        .steps { margin-bottom: 1.5rem; }
+        .version { margin-top: 2rem; }
+        .artwork { margin: 0 0 0 -1px; aspect-ratio: auto; width: 438px; border-radius: 0 0.5rem 0.5rem 0; }
+        .artwork-fade { inset: 0 auto 0 0; height: auto; width: 4rem; background: linear-gradient(to right, rgba(42, 46, 22, 0.35), rgba(42, 46, 22, 0.1), transparent); }
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .card { box-shadow: none; }
+        .intro { background: #161615; color: #ededec; box-shadow: inset 0 0 0 1px #fffaed2d; }
+        .wordmark, .link { color: #ededec; }
+        .link:hover { color: #fff; }
+        .muted { color: #a1a09a; }
+        .steps li::before { border-color: #3e3e3a; }
+        .dot { background: #161615; }
+        .dot > span { border-color: #3e3e3a; background: #161615; }
+        .dot > span > span { background: #3e3e3a; }
+        .button { border-color: #eeeeec; background: #eeeeec; color: #1c1c1a; }
+        .button:hover { border-color: #fff; background: #fff; }
+        .artwork-edge { box-shadow: inset 0 0 0 1px #fffaed2d, inset 0 0 28px rgba(0, 0, 0, 0.28); }
+    }
+</style>
+{{end}}
+
+{{define "content"}}
+<div class="page">
+    <div class="stage">
+        <main class="card">
+            <div class="intro">
+                {{template "components.laravel-wordmark"}}
+
+                <h1>Let's get started</h1>
+                <p class="lead muted">
+                    With so many options available to you,
+                    <br> we suggest you start with the following:
+                </p>
+
+                <ul class="steps">
+                    <li>
+                        <span class="dot"><span><span></span></span></span>
+                        <span>
+                            Read the
+                            <a class="link" href="https://laravel.com/go/docs" target="_blank" rel="noreferrer">
+                                <span>Documentation</span>
+                                {{template "components.arrow-icon"}}
+                            </a>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="dot"><span><span></span></span></span>
+                        <span>
+                            Explore
+                            <a class="link" href="https://laravel.com/go" target="_blank" rel="noreferrer">
+                                <span>Laravel Go</span>
+                                {{template "components.arrow-icon"}}
+                            </a>
+                        </span>
+                    </li>
+                </ul>
+
+                <ul>
+                    <li><a class="button" href="https://cloud.laravel.com" target="_blank" rel="noreferrer">Deploy now</a></li>
+                </ul>
+
+                <p class="version muted">Laravel Go v{{.LaravelVersion}}</p>
+            </div>
+
+            <div class="artwork">
+                <svg class="artwork-noise" aria-hidden="true" preserveAspectRatio="none">
+                    <filter id="go-noise">
+                        <feTurbulence type="turbulence" baseFrequency="1" numOctaves="1" stitchTiles="stitch"/>
+                        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.8 0"/>
+                    </filter>
+                    <rect width="100%" height="100%" filter="url(#go-noise)"/>
+                </svg>
+                {{template "components.go-artwork"}}
+                <div class="artwork-fade"></div>
+                <div class="artwork-edge"></div>
+            </div>
+        </main>
+    </div>
+</div>
+{{end}}

@@ -1,0 +1,23 @@
+{{template "layout" .}}
+
+{{define "styles"}}
+<style>
+    .error { display: flex; min-height: 100vh; align-items: center; justify-content: center; padding-inline: 1.5rem; }
+    .error main { display: flex; align-items: center; gap: 1rem; color: #706f6c; }
+    .error .status { border-right: 1px solid rgba(27, 27, 24, 0.1); padding-right: 1rem; font-size: 1.125rem; font-weight: 500; color: #1b1b18; }
+    .error p { font-size: 0.875rem; }
+    @media (prefers-color-scheme: dark) {
+        .error main { color: #a1a09a; }
+        .error .status { border-color: rgba(237, 237, 236, 0.15); color: #ededec; }
+    }
+</style>
+{{end}}
+
+{{define "content"}}
+<div class="error">
+    <main>
+        <span class="status">{{.Status}}</span>
+        <p>{{.Message}}</p>
+    </main>
+</div>
+{{end}}
