@@ -64,19 +64,3 @@ The welcome page's artwork in `resources/views/components/go-artwork.html` is a 
 ## Security vulnerabilities
 
 If you discover a security vulnerability, please don't open an issue. Instead, follow [our security policy](https://github.com/laravel/go/security/policy) to report it privately.
-
-## The no-Node.js variant
-
-The `0.x-no-node` branch holds a variant of the starter without Node.js: no Inertia, React, Vite, or npm, with server-rendered views in `resources/views` instead. Each release `vX.Y.Z` of `0.x` has a companion tag `vX.Y.Z-no-node`, which the Laravel installer downloads when asked for an application without Node.js.
-
-To release the companion tag, merge the release into the branch, keep the frontend deletions while resolving conflicts, and port any change to the welcome or error pages into their views:
-
-```shell
-git checkout 0.x-no-node
-git merge vX.Y.Z
-go vet ./... && go test ./...
-git tag vX.Y.Z-no-node
-git push origin 0.x-no-node vX.Y.Z-no-node
-```
-
-The welcome page's artwork in `resources/views/components/go-artwork.html` is a static copy of the trace that `resources/js/welcome/artwork.tsx` draws on `0.x`. If that component changes, regenerate the SVG from its new geometry.
