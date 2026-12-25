@@ -22,7 +22,7 @@ This is a full-stack Laravel for Go application with server-rendered `html/templ
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`
-- Develop with live reload: `go run github.com/air-verse/air@v1.67.4` for the server, plus `go run github.com/air-verse/air@v1.67.4 -tmp_dir storage/framework/air-queue -build.args_bin queue:work` for the queue worker (views reload from disk in debug mode without a restart)
+- Develop with live reload: `go tool air` for the server, plus `go tool air -tmp_dir storage/framework/air-queue -build.args_bin queue:work` for the queue worker (views reload from disk in debug mode without a restart)
 
 ## Conventions
 
